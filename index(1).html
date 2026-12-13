@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuangTenang — Safe Space & Teman Cerita Remaja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF7F2;
+      --card-white: #FFFFFF;
+      --pastel-blue: #E6F4FA;
+      --pastel-blue-border: #C4E3F3;
+      --pastel-green: #EAF7EE;
+      --pastel-green-border: #C3E6CE;
+      --pastel-pink: #FCEEF3;
+      --pastel-pink-border: #F3D1DF;
+      --pastel-lavender: #F3EEFA;
+      --pastel-lavender-border: #DFD3F2;
+      --pastel-amber: #FFF8E7;
+      --text-main: #2B3440;
+      --text-muted: #5F6C7B;
+      --accent-blue: #3B82A6;
+      --accent-green: #2E7D5B;
+      --accent-pink: #B85C7E;
+      --accent-lavender: #6B5B95;
+      --shadow-soft: 0 10px 28px rgba(43, 52, 64, 0.06);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(43, 52, 64, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--pastel-blue), var(--pastel-green));
+      border: 1.5px solid var(--pastel-blue-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    nav.nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    nav.nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 7px 13px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    nav.nav-links a:hover {
+      background: var(--pastel-blue);
+      color: var(--accent-blue);
+    }
+
+    /* Layout Container */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--pastel-blue) 0%, #FFFDF9 55%, var(--pastel-green) 100%);
+      border: 1.5px solid var(--pastel-blue-border);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      align-items: center;
+      gap: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--pastel-pink);
+      color: var(--accent-pink);
+      border: 1px solid var(--pastel-pink-border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(59, 130, 166, 0.22);
+    }
+
+    .btn-secondary {
+      background: var(--card-white);
+      color: var(--accent-green);
+      border: 1.5px solid var(--pastel-green-border);
+    }
+
+    .btn-pink {
+      background: var(--accent-pink);
+      color: #FFFFFF;
+    }
+
+    .btn-green {
+      background: var(--accent-green);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border: 1.5px solid rgba(43, 52, 64, 0.14);
+    }
+
+    .cibi-hero-card {
+      background: var(--card-white);
+      border: 1.5px solid var(--pastel-pink-border);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(184, 92, 126, 0.08);
+    }
+
+    .cibi-avatar {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--pastel-amber);
+      border: 2px solid #F3DFC1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cibi-bubble {
+      background: var(--pastel-pink);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* Module Card Sections */
+    section.module-card {
+      background: var(--card-white);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      border: 1.5px solid rgba(43, 52, 64, 0.07);
+    }
+
+    section.mod-mood {
+      border-top: 6px solid #9BD3EA;
+    }
+
+    section.mod-cibi {
+      border-top: 6px solid #F0B6CC;
+    }
+
+    section.mod-curhat {
+      border-top: 6px solid #9ED8B5;
+    }
+
+    section.mod-artikel {
+      border-top: 6px solid #C6B7E8;
+    }
+
+    section.mod-napas {
+      border-top: 6px solid #8CC9E6;
+    }
+
+    .module-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .module-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .badge-blue { background: var(--pastel-blue); color: var(--accent-blue); }
+    .badge-pink { background: var(--pastel-pink); color: var(--accent-pink); }
+    .badge-green { background: var(--pastel-green); color: var(--accent-green); }
+    .badge-lavender { background: var(--pastel-lavender); color: var(--accent-lavender); }
+
+    .module-header h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .module-header p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-top: 4px;
+    }
+
+    /* 1. Mood Tracker */
+    .mood-options {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mood-btn {
+      background: var(--bg-cream);
+      border: 2px solid transparent;
+      border-radius: 16px;
+      padding: 14px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .mood-btn:hover {
+      background: var(--pastel-blue);
+    }
+
+    .mood-btn.active {
+      background: var(--pastel-blue);
+      border-color: var(--accent-blue);
+      box-shadow: 0 4px 12px rgba(59, 130, 166, 0.15);
+    }
+
+    .mood-emoji {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .mood-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #DCE3EC;
+      background: #FCFDFD;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      background: #FFFFFF;
+    }
+
+    .history-list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-item {
+      background: var(--bg-cream);
+      border: 1px solid rgba(43, 52, 64, 0.08);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .history-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: none;
+      color: #A0AAB5;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .delete-btn:hover {
+      background: var(--pastel-pink);
+      color: var(--accent-pink);
+    }
+
+    /* 2. Ngobrol Bareng Cibi */
+    .quick-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip-btn {
+      background: var(--pastel-pink);
+      color: var(--accent-pink);
+      border: 1px solid var(--pastel-pink-border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      background: #F8DCE7;
+    }
+
+    .chat-box {
+      background: var(--bg-cream);
+      border: 1.5px solid rgba(43, 52, 64, 0.08);
+      border-radius: 18px;
+      padding: 16px;
+      height: 310px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .chat-msg {
+      max-width: 82%;
+      padding: 12px 15px;
+      border-radius: 16px;
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .chat-msg.cibi {
+      align-self: flex-start;
+      background: var(--card-white);
+      border: 1.5px solid var(--pastel-pink-border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-msg.user {
+      align-self: flex-end;
+      background: var(--pastel-blue);
+      border: 1.5px solid var(--pastel-blue-border);
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-sender {
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .chat-msg.cibi .chat-sender { color: var(--accent-pink); }
+    .chat-msg.user .chat-sender { color: var(--accent-blue); }
+
+    .chat-input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* 3. Kotak Curhat (Riwayat Curhatku) */
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pastel-green);
+      color: var(--accent-green);
+      border: 1px solid var(--pastel-green-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* 4. Pojok Artikel & Pendaftaran Author */
+    .article-controls {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .article-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .article-card {
+      background: var(--bg-cream);
+      border: 1.5px solid rgba(43, 52, 64, 0.08);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .article-cat {
+      display: inline-block;
+      background: var(--pastel-lavender);
+      color: var(--accent-lavender);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .article-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .article-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .article-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px dashed rgba(43, 52, 64, 0.12);
+      padding-top: 10px;
+    }
+
+    .author-box {
+      background: linear-gradient(135deg, var(--pastel-green) 0%, var(--pastel-blue) 100%);
+      border: 1.5px solid var(--pastel-green-border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .author-box h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .author-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .publish-area {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1.5px dashed rgba(46, 125, 91, 0.25);
+      display: none;
+    }
+
+    .publish-area.unlocked {
+      display: block;
+    }
+
+    /* 5. Latihan Pernapasan 4-7-8 */
+    .breathing-stage {
+      background: linear-gradient(180deg, var(--pastel-blue) 0%, var(--pastel-green) 100%);
+      border: 1.5px solid var(--pastel-blue-border);
+      border-radius: 20px;
+      padding: 32px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .breath-circle-wrap {
+      width: 210px;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .breath-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 5px solid var(--accent-blue);
+      box-shadow: 0 10px 25px rgba(59, 130, 166, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 1s ease-in-out, border-color 0.4s ease, background-color 0.4s ease;
+    }
+
+    .breath-circle.inhale {
+      transform: scale(1.42);
+      border-color: var(--accent-blue);
+      background: #F4FBFF;
+    }
+
+    .breath-circle.hold {
+      transform: scale(1.42);
+      border-color: var(--accent-lavender);
+      background: #F8F5FD;
+    }
+
+    .breath-circle.exhale {
+      transform: scale(1.0);
+      border-color: var(--accent-green);
+      background: #F3FBF6;
+    }
+
+    .breath-phase {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .breath-timer {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+      line-height: 1.1;
+    }
+
+    .breath-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Modal Baca Artikel */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 52, 64, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      max-width: 600px;
+      width: 100%;
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px 40px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+      }
+      .mood-options {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .article-controls,
+      .author-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .chat-msg {
+        max-width: 92%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigasi -->
+  <header>
+    <div class="nav-container">
+      <a href="#beranda" class="brand">
+        <span class="brand-badge">🌿</span>
+        <span>RuangTenang</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#mood-tracker">1. Mood Tracker</a>
+        <a href="#ngobrol-cibi">2. Tanya Cibi</a>
+        <a href="#kotak-curhat">3. Kotak Curhat</a>
+        <a href="#pojok-artikel">4. Pojok Artikel</a>
+        <a href="#latihan-napas">5. Napas 4-7-8</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Beranda -->
+    <section id="beranda" class="hero">
+      <div>
+        <span class="hero-tag">Safe Space & Teman Cerita Remaja</span>
+        <h1>Tarik Napas Sejenak, Kamu Aman Bercerita di Sini.</h1>
+        <p>
+          RuangTenang adalah ruang digital ramah remaja untuk memantau suasana hati harian, berdiskusi dengan maskot kucing AI Cibi, menyimpan catatan curhat pribadi, membaca artikel positif, dan melatih ketenangan diri.
+        </p>
+        <div class="hero-actions">
+          <a href="#mood-tracker" class="btn btn-primary">Mulai Cek Mood Hari Ini</a>
+          <a href="#ngobrol-cibi" class="btn btn-secondary">Ngobrol Bareng Cibi</a>
+        </div>
+      </div>
+
+      <div class="cibi-hero-card">
+        <div class="cibi-avatar" aria-hidden="true">
+          <!-- Ilustrasi SVG Maskot Kucing Cibi -->
+          <svg width="78" height="78" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M26 48L20 18L48 32Z" fill="#FFFDF9" stroke="#5A463A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M94 48L100 18L72 32Z" fill="#FFFDF9" stroke="#5A463A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M28 44L25 25L43 34Z" fill="#F8C8D8"/>
+            <path d="M92 44L95 25L77 34Z" fill="#F8C8D8"/>
+            <ellipse cx="60" cy="66" rx="40" ry="34" fill="#FFFDF9" stroke="#5A463A" stroke-width="4"/>
+            <circle cx="45" cy="62" r="5" fill="#3B2E28"/>
+            <circle cx="75" cy="62" r="5" fill="#3B2E28"/>
+            <circle cx="43.5" cy="60.5" r="1.6" fill="#FFFFFF"/>
+            <circle cx="73.5" cy="60.5" r="1.6" fill="#FFFFFF"/>
+            <ellipse cx="35" cy="72" rx="6" ry="3.5" fill="#F7B7CC" opacity="0.75"/>
+            <ellipse cx="85" cy="72" rx="6" ry="3.5" fill="#F7B7CC" opacity="0.75"/>
+            <path d="M56 70L64 70L60 74Z" fill="#E58AA8"/>
+            <path d="M52 77C55 81 58 80 60 76C62 80 65 81 68 77" stroke="#5A463A" stroke-width="3" stroke-linecap="round"/>
+            <path d="M40 96C48 101 72 101 80 96" stroke="#4CA67A" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="60" cy="99" r="6" fill="#F6C85F" stroke="#5A463A" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="cibi-bubble">
+          "Halo! Aku <strong>Cibi</strong> 🐾 Bagaimana perasaanmu hari ini? Yuk mulai dari modul pertama di bawah!"
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 1: MOOD TRACKER HARIAN -->
+    <section id="mood-tracker" class="module-card mod-mood">
+      <div class="module-header">
+        <div>
+          <span class="module-badge badge-blue">Modul 1 • Pemantauan Emosi</span>
+          <h2>Mood Tracker Harian</h2>
+          <p>Pilih suasana hati yang paling menggambarkan perasaanmu hari ini dan simpan catatan singkatnya.</p>
+        </div>
+      </div>
+
+      <div class="mood-options" id="moodOptions">
+        <button type="button" class="mood-btn active" data-mood="Senang" data-emoji="😊">
+          <span class="mood-emoji">😊</span>
+          <span class="mood-label">Senang</span>
+        </button>
+        <button type="button" class="mood-btn" data-mood="Tenang" data-emoji="😌">
+          <span class="mood-emoji">😌</span>
+          <span class="mood-label">Tenang</span>
+        </button>
+        <button type="button" class="mood-btn" data-mood="Lelah" data-emoji="😮‍💨">
+          <span class="mood-emoji">😮‍💨</span>
+          <span class="mood-label">Lelah</span>
+        </button>
+        <button type="button" class="mood-btn" data-mood="Cemas" data-emoji="😟">
+          <span class="mood-emoji">😟</span>
+          <span class="mood-label">Cemas</span>
+        </button>
+        <button type="button" class="mood-btn" data-mood="Sedih" data-emoji="😢">
+          <span class="mood-emoji">😢</span>
+          <span class="mood-label">Sedih</span>
+        </button>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="moodNote" placeholder="Tulis catatan singkat hari ini (opsional, misal: habis ulangan matematika)..." />
+      </div>
+      <button type="button" class="btn btn-primary" id="saveMoodBtn">Simpan Mood Hari Ini</button>
+
+      <div class="history-list" id="moodHistoryList"></div>
+    </section>
+
+    <!-- MODUL 2: NGOBROL BARENG CIBI -->
+    <section id="ngobrol-cibi" class="module-card mod-cibi">
+      <div class="module-header">
+        <div>
+          <span class="module-badge badge-pink">Modul 2 • Teman Diskusi AI</span>
+          <h2>Ngobrol Bareng Cibi (Maskot Kucing AI)</h2>
+          <p>Ceritakan apa yang sedang kamu pikirkan. Cibi siap mendengarkan dan memberi langkah saran yang menenangkan.</p>
+        </div>
+      </div>
+
+      <div class="quick-prompts">
+        <button type="button" class="chip-btn" data-prompt="Aku lagi capek banget sama tugas sekolah yang numpuk.">📚 Tugas sekolah numpuk</button>
+        <button type="button" class="chip-btn" data-prompt="Aku merasa cemas dan deg-degan menjelang ujian.">😰 Cemas menjelang ujian</button>
+        <button type="button" class="chip-btn" data-prompt="Kepalaku penuh overthinking malam ini dan susah tidur.">🌙 Susah tidur karena overthinking</button>
+        <button type="button" class="chip-btn" data-prompt="Aku lagi ada masalah komunikasi sama teman di kelas.">🤝 Masalah pertemanan</button>
+      </div>
+
+      <div class="chat-box" id="cibiChatBox">
+        <div class="chat-msg cibi">
+          <span class="chat-sender">Cibi 🐾</span>
+          Hai teman! Aku Cibi. Kamu tidak harus memendam semuanya sendirian. Ceritakan saja apa yang sedang kamu rasakan, atau pilih salah satu topik cepat di atas ya!
+        </div>
+      </div>
+
+      <form class="chat-input-row" id="cibiChatForm">
+        <input type="text" id="cibiUserInput" placeholder="Ketik ceritamu untuk Cibi di sini..." required />
+        <button type="submit" class="btn btn-pink">Kirim</button>
+      </form>
+    </section>
+
+    <!-- MODUL 3: KOTAK CURHAT (RIWAYAT CURHATKU) -->
+    <section id="kotak-curhat" class="module-card mod-curhat">
+      <div class="module-header">
+        <div>
+          <span class="module-badge badge-green">Modul 3 • Catatan Refleksi Pribadi</span>
+          <h2>Kotak Curhat (Riwayat Curhatku)</h2>
+          <p>Ruang menulis bebas untuk meluapkan isi hati. Catatanmu tersimpan khusus di perangkatmu sendiri.</p>
+        </div>
+      </div>
+
+      <div class="privacy-pill">🔒 100% Pribadi — Hanya tersimpan di riwayat perangkatmu, tidak dibagikan ke publik.</div>
+
+      <form id="curhatForm">
+        <div class="input-group">
+          <select id="curhatTopic">
+            <option value="Sekolah & Tugas">Topik: Sekolah & Tugas</option>
+            <option value="Pertemanan">Topik: Pertemanan</option>
+            <option value="Keluarga">Topik: Keluarga</option>
+            <option value="Diri Sendiri">Topik: Diri Sendiri</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <textarea id="curhatText" rows="3" placeholder="Tuliskan apa pun yang ingin kamu lepaskan hari ini..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-green">Simpan ke Riwayat Curhatku</button>
+      </form>
+
+      <div class="history-list" id="curhatHistoryList"></div>
+    </section>
+
+    <!-- MODUL 4: POJOK ARTIKEL & PENDAFTARAN AUTHOR -->
+    <section id="pojok-artikel" class="module-card mod-artikel">
+      <div class="module-header">
+        <div>
+          <span class="module-badge badge-lavender">Modul 4 • Literasi & Kontribusi Siswa</span>
+          <h2>Pojok Artikel & Pendaftaran Author</h2>
+          <p>Baca artikel ringan seputar pengelolaan stres remaja, atau daftarkan dirimu di bagian bawah untuk menulis artikel baru.</p>
+        </div>
+      </div>
+
+      <div class="article-controls">
+        <input type="text" id="searchArticleInput" placeholder="Cari judul atau kata kunci artikel..." />
+        <select id="filterCategorySelect">
+          <option value="Semua">Semua Kategori</option>
+          <option value="Manajemen Stres">Manajemen Stres</option>
+          <option value="Belajar & Fokus">Belajar & Fokus</option>
+          <option value="Pertemanan & Empati">Pertemanan & Empati</option>
+        </select>
+      </div>
+
+      <div class="article-grid" id="articleGrid"></div>
+
+      <!-- Pendaftaran Author Berbasis Email di Bagian Paling Bawah Modul Artikel -->
+      <div class="author-box" id="authorSection">
+        <h3>✍️ Ingin Berkontribusi Menulis Artikel? Daftar sebagai Author</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted);" id="authorStatusText">
+          Daftarkan nama dan alamat email kamu terlebih dahulu untuk membuka formulir unggah artikel di Pojok Artikel.
+        </p>
+
+        <form class="author-form-grid" id="authorRegisterForm">
+          <input type="text" id="authorNameInput" placeholder="Nama lengkap / nama pena" required />
+          <input type="email" id="authorEmailInput" placeholder="Alamat email aktif (misal: siswa@sekolah.sch.id)" required />
+          <button type="submit" class="btn btn-primary">Daftar Author</button>
+        </form>
+
+        <div class="publish-area" id="publishArticleArea">
+          <h4 style="margin-bottom: 10px; font-size: 1rem;">📝 Formulir Unggah Artikel Baru</h4>
+          <form id="newArticleForm">
+            <div class="input-group">
+              <input type="text" id="newArticleTitle" placeholder="Judul artikel..." required />
+            </div>
+            <div class="input-group">
+              <select id="newArticleCategory">
+                <option value="Manajemen Stres">Kategori: Manajemen Stres</option>
+                <option value="Belajar & Fokus">Kategori: Belajar & Fokus</option>
+                <option value="Pertemanan & Empati">Kategori: Pertemanan & Empati</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <textarea id="newArticleContent" rows="4" placeholder="Tulis isi artikel edukatifmu di sini..." required></textarea>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-green">Publikasikan Artikel</button>
+              <button type="button" class="btn btn-outline" id="logoutAuthorBtn">Ganti Akun Author</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODUL 5: LATIHAN PERNAPASAN 4-7-8 -->
+    <section id="latihan-napas" class="module-card mod-napas">
+      <div class="module-header">
+        <div>
+          <span class="module-badge badge-blue">Modul 5 • Relaksasi Cepat</span>
+          <h2>Latihan Pernapasan 4-7-8</h2>
+          <p>Ikuti panduan lingkaran di bawah: tarik napas 4 detik, tahan 7 detik, dan hembuskan perlahan selama 8 detik.</p>
+        </div>
+      </div>
+
+      <div class="breathing-stage">
+        <div class="breath-circle-wrap">
+          <div class="breath-circle" id="breathCircle">
+            <span class="breath-phase" id="breathPhaseText">Siap</span>
+            <span class="breath-timer" id="breathTimerText">4-7-8</span>
+          </div>
+        </div>
+        <p id="breathInstruction" style="font-weight: 600; color: var(--text-main);">
+          Tekan tombol <strong>Mulai Latihan</strong> untuk memulai siklus relaksasi.
+        </p>
+        <div class="breath-controls">
+          <button type="button" class="btn btn-primary" id="startBreathBtn">Mulai Latihan</button>
+          <button type="button" class="btn btn-outline" id="pauseBreathBtn">Jeda</button>
+          <button type="button" class="btn btn-outline" id="resetBreathBtn">Reset</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Baca Artikel Lengkap -->
+  <div class="modal-backdrop" id="articleModal">
+    <div class="modal-card">
+      <span class="article-cat" id="modalCategory">Kategori</span>
+      <h2 id="modalTitle" style="font-size: 1.35rem; margin-bottom: 6px;">Judul Artikel</h2>
+      <p id="modalMeta" style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 16px;">Oleh Author</p>
+      <div id="modalBody" style="font-size: 0.96rem; line-height: 1.7; white-space: pre-line; margin-bottom: 20px;"></div>
+      <button type="button" class="btn btn-primary" id="closeModalBtn">Tutup Bacaan</button>
+    </div>
+  </div>
+
+  <footer>
+    <strong>RuangTenang</strong> — Safe Space & Teman Cerita Remaja<br />
+    Dikembangkan oleh Kelompok 1 (R-senium) • Kelas X-2 • SMA Negeri 1 Kota Tasikmalaya • Mapel KKA 2026
+  </footer>
+
+  <script>
+    // ==================== HELPER STORAGE ====================
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, data) {
+      localStorage.setItem(key, JSON.stringify(data));
+    }
+
+    function formatTimeNow() {
+      const now = new Date();
+      return now.toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    // ==================== MODUL 1: MOOD TRACKER ====================
+    let selectedMood = { mood: 'Senang', emoji: '😊' };
+    const moodButtons = document.querySelectorAll('.mood-btn');
+    const moodNoteInput = document.getElementById('moodNote');
+    const saveMoodBtn = document.getElementById('saveMoodBtn');
+    const moodHistoryList = document.getElementById('moodHistoryList');
+
+    moodButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        moodButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedMood = {
+          mood: btn.dataset.mood,
+          emoji: btn.dataset.emoji
+        };
+      });
+    });
+
+    function renderMoodHistory() {
+      const list = loadJSON('rt_moods', []);
+      if (list.length === 0) {
+        moodHistoryList.innerHTML = '<p style="font-size:0.88rem; color:var(--text-muted);">Belum ada catatan mood tersimpan. Yuk catat perasaanmu hari ini!</p>';
+        return;
+      }
+      moodHistoryList.innerHTML = list.map((item, idx) => `
+        <div class="history-item">
+          <div>
+            <strong>${item.emoji} ${item.mood}</strong>
+            <div style="font-size:0.9rem; margin-top:2px;">${item.note ? item.note : '<em>Tanpa catatan tambahan</em>'}</div>
+            <div class="history-meta">${item.time}</div>
+          </div>
+          <button type="button" class="delete-btn" onclick="deleteMood(${idx})">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    window.deleteMood = function(index) {
+      const list = loadJSON('rt_moods', []);
+      list.splice(index, 1);
+      saveJSON('rt_moods', list);
+      renderMoodHistory();
+    };
+
+    saveMoodBtn.addEventListener('click', () => {
+      const list = loadJSON('rt_moods', []);
+      list.unshift({
+        mood: selectedMood.mood,
+        emoji: selectedMood.emoji,
+        note: moodNoteInput.value.trim(),
+        time: formatTimeNow()
+      });
+      saveJSON('rt_moods', list);
+      moodNoteInput.value = '';
+      renderMoodHistory();
+    });
+
+    renderMoodHistory();
+
+    // ==================== MODUL 2: NGOBROL BARENG CIBI ====================
+    const cibiChatBox = document.getElementById('cibiChatBox');
+    const cibiChatForm = document.getElementById('cibiChatForm');
+    const cibiUserInput = document.getElementById('cibiUserInput');
+
+    function generateCibiReply(text) {
+      const msg = text.toLowerCase();
+      if (msg.includes('tugas') || msg.includes('sekolah') || msg.includes('belajar')) {
+        return "Pelan-pelan ya, wajar kok kalau tugas yang menumpuk bikin kepala terasa penuh. Coba pilih 1 tugas paling ringan dulu, kerjakan selama 15 menit tanpa distraksi, lalu istirahat 5 menit. Langkah kecil tetap berarti!";
+      }
+      if (msg.includes('cemas') || msg.includes('ujian') || msg.includes('takut') || msg.includes('panik')) {
+        return "Cibi mengerti rasa deg-degan itu tidak nyaman. Coba tarik napas perlahan atau gulir ke Modul 5 (Latihan Pernapasan 4-7-8) selama 1 menit ya. Ingat, hasil ujian tidak menentukan seluruh nilai dirimu.";
+      }
+      if (msg.includes('overthinking') || msg.includes('tidur') || msg.includes('malam') || msg.includes('pikir')) {
+        return "Kalau pikiran sedang berputar terus malam ini, coba tuangkan semua isi kepalamu ke Modul 3 (Kotak Curhat) supaya otakmu tidak perlu menyimpannya sendirian. Setelah itu jauhkan layar ponsel sejenak ya.";
+      }
+      if (msg.includes('teman') || msg.includes('sahabat') || msg.includes('kelas') || msg.includes('sendiri')) {
+        return "Hubungan pertemanan memang kadang butuh ruang untuk saling memahami. Ambil jeda sejenak sampai emosimu lebih tenang, lalu sampaikan perasaanmu dengan kalimat yang jujur tanpa menyalahkan.";
+      }
+      if (msg.includes('lelah') || msg.includes('capek') || msg.includes('sedih')) {
+        return "Terima kasih sudah jujur mengakui kalau kamu sedang lelah. Tidak apa-apa beristirahat sejenak hari ini. Minum segelas air putih dan beri apresiasi pada dirimu karena sudah bertahan sejauh ini 🐾";
+      }
+      return "Terima kasih sudah berbagi cerita dengan Cibi 🐾 Perasaanmu valid dan berharga. Coba uraikan bagian mana yang paling membuatmu kepikiran sekarang, atau catat di Kotak Curhat supaya hatimu terasa lebih lega.";
+    }
+
+    function appendChat(sender, text) {
+      const div = document.createElement('div');
+      div.className = `chat-msg ${sender}`;
+      div.innerHTML = `<span class="chat-sender">${sender === 'cibi' ? 'Cibi 🐾' : 'Kamu'}</span>${text}`;
+      cibiChatBox.appendChild(div);
+      cibiChatBox.scrollTop = cibiChatBox.scrollHeight;
+    }
+
+    function handleUserChat(message) {
+      if (!message.trim()) return;
+      appendChat('user', message);
+      setTimeout(() => {
+        appendChat('cibi', generateCibiReply(message));
+      }, 350);
+    }
+
+    cibiChatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = cibiUserInput.value.trim();
+      cibiUserInput.value = '';
+      handleUserChat(val);
+    });
+
+    document.querySelectorAll('.chip-btn').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        handleUserChat(chip.dataset.prompt);
+      });
+    });
+
+    // ==================== MODUL 3: KOTAK CURHAT PRIBADI ====================
+    const curhatForm = document.getElementById('curhatForm');
+    const curhatTopic = document.getElementById('curhatTopic');
+    const curhatText = document.getElementById('curhatText');
+    const curhatHistoryList = document.getElementById('curhatHistoryList');
+
+    function renderCurhatHistory() {
+      const list = loadJSON('rt_curhats', []);
+      if (list.length === 0) {
+        curhatHistoryList.innerHTML = '<p style="font-size:0.88rem; color:var(--text-muted);">Riwayat Curhatku masih kosong. Tulisanmu di sini hanya bisa dibaca olehmu.</p>';
+        return;
+      }
+      curhatHistoryList.innerHTML = '<h4 style="font-size:0.95rem; margin-bottom:4px;">Riwayat Pesan yang Telah Kamu Tulis:</h4>' + list.map((item, idx) => `
+        <div class="history-item">
+          <div>
+            <span class="module-badge badge-green" style="margin-bottom:4px;">${item.topic}</span>
+            <div style="font-size:0.92rem; white-space:pre-line;">${item.text}</div>
+            <div class="history-meta">${item.time}</div>
+          </div>
+          <button type="button" class="delete-btn" onclick="deleteCurhat(${idx})">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    window.deleteCurhat = function(index) {
+      const list = loadJSON('rt_curhats', []);
+      list.splice(index, 1);
+      saveJSON('rt_curhats', list);
+      renderCurhatHistory();
+    };
+
+    curhatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = curhatText.value.trim();
+      if (!text) return;
+      const list = loadJSON('rt_curhats', []);
+      list.unshift({
+        topic: curhatTopic.value,
+        text: text,
+        time: formatTimeNow()
+      });
+      saveJSON('rt_curhats', list);
+      curhatText.value = '';
+      renderCurhatHistory();
+    });
+
+    renderCurhatHistory();
+
+    // ==================== MODUL 4: POJOK ARTIKEL & AUTHOR ====================
+    const defaultArticles = [
+      {
+        title: "Cara Mengatasi Overthinking Sebelum Ujian Sekolah",
+        category: "Manajemen Stres",
+        author: "Tim RuangTenang",
+        date: "2026",
+        summary: "Langkah sederhana menenangkan pikiran malam sebelum ulangan agar tidur tetap nyenyak.",
+        content: "Overthinking sebelum ujian sering muncul karena kita mencoba mengendalikan semua kemungkinan sekaligus.
+
+1. Tuliskan daftar materi yang sudah dipelajari agar otak melihat bukti kesiapanmu.
+2. Batasi belajar maksimal 45 menit sebelum tidur dan tutup buku setelahnya.
+3. Lakukan latihan pernapasan 4-7-8 untuk menurunkan detak jantung sebelum memejamkan mata."
+      },
+      {
+        title: "Teknik Belajar 25 Menit Tanpa Mudah Lelah (Pomodoro)",
+        category: "Belajar & Fokus",
+        author: "R-senium X-2",
+        date: "2026",
+        summary: "Membagi waktu belajar menjadi sesi singkat membantu menjaga fokus tanpa burnout.",
+        content: "Belajar berjam-jam tanpa jeda justru membuat daya serap otak menurun.
+
+Cobalah fokus mengerjakan satu tugas selama 25 menit, lalu ambil jeda 5 menit untuk meregangkan badan atau minum air putih. Setelah 4 sesi, beri waktu istirahat lebih panjang sekitar 15–20 menit."
+      },
+      {
+        title: "Menjadi Teman yang Aman Tanpa Menghakimi",
+        category: "Pertemanan & Empati",
+        author: "Tim RuangTenang",
+        date: "2026",
+        summary: "Terkadang teman yang sedang bercerita tidak butuh langsung dinasihati, melainkan didengarkan.",
+        content: "Saat teman bercerita tentang masalahnya, dengarkan dengan penuh perhatian tanpa memotong pembicaraan.
+
+Kalimat sederhana seperti 'Aku ngerti itu pasti berat buat kamu' jauh lebih menenangkan daripada langsung membandingkan masalahnya dengan pengalaman orang lain."
+      }
+    ];
+
+    const articleGrid = document.getElementById('articleGrid');
+    const searchArticleInput = document.getElementById('searchArticleInput');
+    const filterCategorySelect = document.getElementById('filterCategorySelect');
+
+    function getAllArticles() {
+      const custom = loadJSON('rt_custom_articles', []);
+      return [...custom, ...defaultArticles];
+    }
+
+    function renderArticles() {
+      const keyword = searchArticleInput.value.toLowerCase().trim();
+      const cat = filterCategorySelect.value;
+      const all = getAllArticles();
+
+      const filtered = all.filter((art) => {
+        const matchCat = cat === 'Semua' || art.category === cat;
+        const matchKey = art.title.toLowerCase().includes(keyword) || art.summary.toLowerCase().includes(keyword);
+        return matchCat && matchKey;
+      });
+
+      if (filtered.length === 0) {
+        articleGrid.innerHTML = '<p style="color:var(--text-muted); font-size:0.9rem;">Tidak ada artikel yang sesuai pencarianmu.</p>';
+        return;
+      }
+
+      articleGrid.innerHTML = filtered.map((art, index) => `
+        <article class="article-card">
+          <div>
+            <span class="article-cat">${art.category}</span>
+            <h3>${art.title}</h3>
+            <p>${art.summary}</p>
+          </div>
+          <div>
+            <div class="article-footer">
+              <span>Oleh <strong>${art.author}</strong></span>
+              <button type="button" class="btn btn-outline" style="padding:6px 12px; font-size:0.8rem;" onclick="openArticleModal(${index})">Baca</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      window._currentFilteredArticles = filtered;
+    }
+
+    const articleModal = document.getElementById('articleModal');
+    window.openArticleModal = function(idx) {
+      const art = window._currentFilteredArticles[idx];
+      if (!art) return;
+      document.getElementById('modalCategory').textContent = art.category;
+      document.getElementById('modalTitle').textContent = art.title;
+      document.getElementById('modalMeta').textContent = `Ditulis oleh ${art.author} • ${art.date}`;
+      document.getElementById('modalBody').textContent = art.content;
+      articleModal.classList.add('open');
+    };
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      articleModal.classList.remove('open');
+    });
+
+    articleModal.addEventListener('click', (e) => {
+      if (e.target === articleModal) articleModal.classList.remove('open');
+    });
+
+    searchArticleInput.addEventListener('input', renderArticles);
+    filterCategorySelect.addEventListener('change', renderArticles);
+
+    // Pendaftaran Author Berbasis Email
+    const authorRegisterForm = document.getElementById('authorRegisterForm');
+    const publishArticleArea = document.getElementById('publishArticleArea');
+    const authorStatusText = document.getElementById('authorStatusText');
+    const newArticleForm = document.getElementById('newArticleForm');
+    const logoutAuthorBtn = document.getElementById('logoutAuthorBtn');
+
+    function syncAuthorUI() {
+      const account = loadJSON('rt_author_account', null);
+      if (account && account.email) {
+        authorRegisterForm.style.display = 'none';
+        publishArticleArea.classList.add('unlocked');
+        authorStatusText.innerHTML = `Terdaftar sebagai Author: <strong>${account.name}</strong> (${account.email}) ✅`;
+      } else {
+        authorRegisterForm.style.display = 'grid';
+        publishArticleArea.classList.remove('unlocked');
+        authorStatusText.textContent = 'Daftarkan nama dan alamat email kamu terlebih dahulu untuk membuka formulir unggah artikel di Pojok Artikel.';
+      }
+    }
+
+    authorRegisterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('authorNameInput').value.trim();
+      const email = document.getElementById('authorEmailInput').value.trim();
+      if (!name || !email) return;
+      saveJSON('rt_author_account', { name, email });
+      syncAuthorUI();
+    });
+
+    logoutAuthorBtn.addEventListener('click', () => {
+      localStorage.removeItem('rt_author_account');
+      syncAuthorUI();
+    });
+
+    newArticleForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const account = loadJSON('rt_author_account', null);
+      if (!account) return;
+      const title = document.getElementById('newArticleTitle').value.trim();
+      const category = document.getElementById('newArticleCategory').value;
+      const content = document.getElementById('newArticleContent').value.trim();
+      if (!title || !content) return;
+
+      const custom = loadJSON('rt_custom_articles', []);
+      custom.unshift({
+        title,
+        category,
+        author: account.name,
+        date: formatTimeNow(),
+        summary: content.length > 105 ? content.slice(0, 102) + '...' : content,
+        content
+      });
+      saveJSON('rt_custom_articles', custom);
+      newArticleForm.reset();
+      renderArticles();
+    });
+
+    renderArticles();
+    syncAuthorUI();
+
+    // ==================== MODUL 5: LATIHAN PERNAPASAN 4-7-8 ====================
+    const breathCircle = document.getElementById('breathCircle');
+    const breathPhaseText = document.getElementById('breathPhaseText');
+    const breathTimerText = document.getElementById('breathTimerText');
+    const breathInstruction = document.getElementById('breathInstruction');
+
+    const phases = [
+      { name: 'Tarik Napas', duration: 4, cls: 'inhale', guide: 'Tarik napas perlahan melalui hidung selama 4 detik...' },
+      { name: 'Tahan Napas', duration: 7, cls: 'hold', guide: 'Tahan napas dengan lembut selama 7 detik...' },
+      { name: 'Hembuskan', duration: 8, cls: 'exhale', guide: 'Hembuskan napas perlahan lewat mulut selama 8 detik...' }
+    ];
+
+    let breathInterval = null;
+    let currentPhaseIdx = 0;
+    let remainingSec = phases[0].duration;
+    let isRunning = false;
+
+    function updateBreathDisplay() {
+      const p = phases[currentPhaseIdx];
+      breathCircle.className = `breath-circle ${p.cls}`;
+      breathPhaseText.textContent = p.name;
+      breathTimerText.textContent = `${remainingSec}d`;
+      breathInstruction.textContent = p.guide;
+    }
+
+    document.getElementById('startBreathBtn').addEventListener('click', () => {
+      if (isRunning) return;
+      isRunning = true;
+      updateBreathDisplay();
+      breathInterval = setInterval(() => {
+        remainingSec -= 1;
+        if (remainingSec <= 0) {
+          currentPhaseIdx = (currentPhaseIdx + 1) % phases.length;
+          remainingSec = phases[currentPhaseIdx].duration;
+        }
+        updateBreathDisplay();
+      }, 1000);
+    });
+
+    document.getElementById('pauseBreathBtn').addEventListener('click', () => {
+      if (!isRunning) return;
+      clearInterval(breathInterval);
+      breathInterval = null;
+      isRunning = false;
+      breathInstruction.textContent = 'Latihan dijeda. Tekan Mulai Latihan untuk melanjutkan.';
+    });
+
+    document.getElementById('resetBreathBtn').addEventListener('click', () => {
+      clearInterval(breathInterval);
+      breathInterval = null;
+      isRunning = false;
+      currentPhaseIdx = 0;
+      remainingSec = phases[0].duration;
+      breathCircle.className = 'breath-circle';
+      breathPhaseText.textContent = 'Siap';
+      breathTimerText.textContent = '4-7-8';
+      breathInstruction.innerHTML = 'Tekan tombol <strong>Mulai Latihan</strong> untuk memulai siklus relaksasi.';
+    });
+  </script>
+</body>
+</html>
